@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Learning - Simple & Clear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --soft-blue: #A8C6E8;
+            --soft-green: #B8E6B8;
+            --soft-yellow: #F5E5A8;
+            --soft-purple: #C8B8E8;
+            --text-dark: #2C3E50;
+            --text-light: #5D6D7E;
+            --bg-light: #F8F9FA;
+            --white: #FFFFFF;
+            --border: #E8EAED;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Neue', 'Quicksand', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Simple, clean animations */
+        @keyframes gentle-fade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes gentle-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .fade-in {
+            animation: gentle-fade 0.5s ease-out;
+        }
+
+        .gentle-bounce {
+            animation: gentle-bounce 2s ease-in-out infinite;
+        }
+
+        /* Large, clear buttons */
+        .btn-large {
+            padding: 20px 30px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 60px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-large:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn-large:active {
+            transform: translateY(0);
+        }
+        
+        .btn-blue { background-color: var(--soft-blue); color: var(--text-dark); }
+        .btn-green { background-color: var(--soft-green); color: var(--text-dark); }
+        .btn-yellow { background-color: var(--soft-yellow); color: var(--text-dark); }
+        .btn-purple { background-color: var(--soft-purple); color: var(--text-dark); }
+        .btn-red { background-color: #FFB6C1; color: var(--text-dark); }
+
+        /* Clear, simple cards */
+        .card-simple {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .card-simple:hover {
+            border-color: var(--soft-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Family member cards */
+        .family-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid var(--border);
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .family-card:hover {
+            border-color: var(--soft-blue);
+            background-color: var(--soft-blue);
+            transform: scale(1.05);
+        }
+
+        .family-card.selected {
+            border-color: var(--soft-green);
+            background-color: var(--soft-green);
+        }
+
+        /* Simple modal */
+        .modal-simple {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5); display: flex;
+            justify-content: center; align-items: center;
+            z-index: 1000; padding: 20px;
+        }
+
+        .modal-hidden { display: none !important; }
+
+        .modal-content-simple {
+            background: var(--white); border-radius: 25px;
+            padding: 30px; max-width: 600px; width: 100%;
+            max-height: 90vh; overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Progress bar */
+        .progress-simple {
+            width: 100%; height: 30px; background-color: var(--border);
+            border-radius: 15px; overflow: hidden; margin: 15px 0;
+        }
+
+        .progress-fill-simple {
+            height: 100%; background-color: var(--soft-green);
+            transition: width 0.5s ease; display: flex;
+            align-items: center; justify-content: center;
+            color: var(--text-dark); font-weight: 600;
+        }
+
+        /* Navigation */
+        .nav-simple {
+            background: var(--white); padding: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px;
+        }
+
+        .nav-item-simple {
+            padding: 12px 20px; margin: 5px; border-radius: 12px;
+            cursor: pointer; transition: all 0.3s ease;
+            font-weight: 600; display: inline-block;
+        }
+
+        .nav-item-simple:hover { background-color: var(--soft-blue); }
+        .nav-item-simple.active { background-color: var(--soft-green); }
+
+        /* Quiz options */
+        .quiz-option-simple {
+            padding: 20px; margin: 10px 0; border-radius: 15px;
+            background-color: var(--white); border: 3px solid var(--border);
+            cursor: pointer; transition: all 0.3s ease;
+            font-size: 1.1rem; font-weight: 600;
+        }
+
+        .quiz-option-simple:hover {
+            border-color: var(--soft-blue); background-color: var(--soft-blue);
+        }
+        .quiz-option-simple.selected {
+            border-color: var(--soft-green); background-color: var(--soft-green);
+        }
+        .quiz-option-simple.correct {
+            border-color: #4CAF50; background-color: #4CAF50; color: white;
+        }
+        .quiz-option-simple.incorrect {
+            border-color: #F44336; background-color: #F44336; color: white;
+        }
+
+        /* Toast notifications */
+        .toast-simple {
+            position: fixed; bottom: 30px; left: 50%;
+            transform: translateX(-50%); background-color: var(--soft-green);
+            color: var(--text-dark); padding: 15px 30px;
+            border-radius: 50px; font-weight: 600; font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); z-index: 2000;
+            animation: gentle-fade 0.3s ease-out;
+        }
+        
+        /* Activity container */
+        .activity-container {
+            background: var(--white); border-radius: 25px;
+            padding: 30px; margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Memory cards */
+        .memory-card-simple {
+            width: 120px; height: 120px; margin: 10px;
+            border-radius: 15px; background-color: var(--soft-blue);
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; transition: all 0.3s ease;
+            font-size: 3rem; border: 3px solid var(--border);
+            perspective: 1000px;
+        }
+        .memory-card-inner {
+            position: relative; width: 100%; height: 100%;
+            transition: transform 0.6s; transform-style: preserve-3d;
+        }
+        .memory-card-simple.flipped .memory-card-inner { transform: rotateY(180deg); }
+        .memory-card-face {
+            position: absolute; width: 100%; height: 100%;
+            -webkit-backface-visibility: hidden; backface-visibility: hidden;
+            display: flex; justify-content: center; align-items: center;
+            border-radius: 12px;
+        }
+        .memory-card-front { background-color: var(--soft-blue); }
+        .memory-card-back {
+            background-color: var(--white); border: 3px solid var(--soft-green);
+            transform: rotateY(180deg);
+        }
+        .memory-card-simple.matched {
+             border-color: var(--soft-green);
+             background-color: var(--soft-green);
+        }
+
+        /* Story page */
+        .story-page-simple {
+            background: var(--soft-yellow); border-radius: 20px;
+            padding: 30px; margin: 20px 0; text-align: center;
+            min-height: 300px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+        }
+
+        /* Settings toggle */
+        .toggle-simple {
+            position: relative; width: 80px; height: 40px;
+            background-color: var(--border); border-radius: 20px;
+            cursor: pointer; transition: background-color 0.3s ease;
+        }
+        .toggle-simple.active { background-color: var(--soft-green); }
+        .toggle-simple::after {
+            content: ''; position: absolute; width: 32px; height: 32px;
+            background-color: var(--white); border-radius: 50%;
+            top: 4px; left: 4px; transition: transform 0.3s ease;
+        }
+        .toggle-simple.active::after { transform: translateX(40px); }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .btn-large { padding: 15px 20px; font-size: 1.1rem; min-height: 50px; }
+            .card-simple { padding: 20px; }
+            .family-card { min-height: 150px; padding: 15px; }
+            .memory-card-simple { width: 80px; height: 80px; font-size: 2rem; }
+            .modal-content-simple { padding: 20px; }
+            .nav-item-simple { display: block; margin: 5px 0; text-align: center; }
+        }
+        @media (max-width: 480px) {
+            .activity-container { padding: 20px; }
+            .memory-card-simple { width: 60px; height: 60px; font-size: 1.5rem; margin: 5px; }
+        }
+
+        /* Focus styles for accessibility */
+        button:focus, a:focus, input:focus, .quiz-option-simple:focus, .family-card:focus, .toggle-simple:focus {
+            outline: 3px solid var(--soft-blue); outline-offset: 2px;
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef, useCallback, memo } = React;
+
+        const familyMembers = [
+            { id: 'grandpa', name: 'Grandpa', role: 'Grandfather', emoji: '👴', description: "Grandpa tells wonderful stories and gives warm hugs." },
+            { id: 'grandma', name: 'Grandma', role: 'Grandmother', emoji: '👵', description: "Grandma bakes the best cookies and has a beautiful garden." },
+            { id: 'dad', name: 'Dad', role: 'Father', emoji: '👨', description: "Dad is strong and loves to build things and play games." },
+            { id: 'mom', name: 'Mom', role: 'Mother', emoji: '👩', description: "Mom is caring and makes sure you are always safe and happy." },
+            { id: 'uncle', name: 'Uncle', role: 'Uncle', emoji: '👨‍🦱', description: "Uncle is funny and loves to tell jokes and play outside." },
+            { id: 'child', name: 'You', role: 'Child', emoji: '🧒', description: "You are a special and loved member of the family!" },
+            { id: 'sister', name: 'Sister', role: 'Sister', emoji: '👧', description: "Your sister is a built-in best friend to play and share with." },
+            { id: 'cousin', name: 'Cousin', role: 'Cousin', emoji: '👦', description: "Your cousin is a fun friend to see at family gatherings." }
+        ];
+
+        const simpleStories = {
+            grandpa: [ { text: "Grandpa loves to tell stories about his adventures.", emoji: "👴" }, { text: "He collects special rocks from mountains.", emoji: "🏔️" }, { text: "Grandpa shares his rocks with you!", emoji: "💎" } ],
+            grandma: [ { text: "Grandma has a beautiful garden.", emoji: "👵" }, { text: "She grows colorful flowers and vegetables.", emoji: "🥕" }, { text: "Butterflies visit Grandma's garden!", emoji: "🦋" } ],
+            dad: [ { text: "Dad builds amazing things.", emoji: "👨" }, { text: "He teaches you how to measure wood.", emoji: "📏" }, { text: "Together you build a treehouse!", emoji: "🏠" } ],
+            mom: [ { text: "Mom makes yummy cookies.", emoji: "👩" }, { text: "She lets you help mix the dough.", emoji: "🥄" }, { text: "Warm cookies and milk - perfect!", emoji: "🥛" } ],
+            uncle: [ { text: "Uncle loves to play games.", emoji: "👨‍🦱" }, { text: "He tells funny jokes.", emoji: "😄" }, { text: "Uncle teaches you magic tricks!", emoji: "🪄" } ],
+            child: [ { text: "You are special and loved!", emoji: "🧒" }, { text: "Your family celebrates you.", emoji: "🎉" }, { text: "You make everyone happy!", emoji: "😊" } ],
+            sister: [ { text: "Sister loves tea parties.", emoji: "👧" }, { text: "She shares her toys with you.", emoji: "🧸" }, { text: "You play together every day!", emoji: "🎈" } ],
+            cousin: [ { text: "Cousin comes to visit.", emoji: "👦" }, { text: "You play fun games together.", emoji: "🎯" }, { text: "Cousin is your good friend!", emoji: "🤗" } ]
+        };
+
+        const usePersistentState = (key, defaultValue) => {
+            const [state, setState] = useState(() => {
+                try {
+                    const item = window.localStorage.getItem(key);
+                    return item ? JSON.parse(item) : defaultValue;
+                } catch (error) { console.error(`Error reading key "${key}":`, error); return defaultValue; }
+            });
+            const setPersistentState = useCallback((value) => {
+                try {
+                    const valueToStore = value instanceof Function ? value(state) : value;
+                    setState(valueToStore);
+                    window.localStorage.setItem(key, JSON.stringify(valueToStore));
+                } catch (error) { console.error(`Error setting key "${key}":`, error); }
+            }, [key, state]);
+            return [state, setPersistentState];
+        };
+
+        const SimpleNav = memo(({ currentView, setCurrentView }) => (
+            <nav className="nav-simple">
+                <div className="container mx-auto">
+                    <div className="flex flex-wrap items-center justify-between">
+                        <div className="flex items-center mb-2 md:mb-0">
+                            <span className="text-3xl mr-3">👨‍👩‍👧‍👦</span>
+                            <h1 className="text-xl md:text-2xl font-bold">Family Learning</h1>
+                        </div>
+                        <div className="flex flex-wrap">
+                            <div
+                                className={`nav-item-simple ${currentView === 'home' ? 'active' : ''}`}
+                                onClick={() => setCurrentView('home')}
+                            >
+                                <i className="fas fa-home mr-2"></i>Home
+                            </div>
+                            <div
+                                className={`nav-item-simple ${currentView === 'family' ? 'active' : ''}`}
+                                onClick={() => setCurrentView('family')}
+                            >
+                                <i className="fas fa-users mr-2"></i>Family
+                            </div>
+                            <div
+                                className={`nav-item-simple ${currentView === 'learn' ? 'active' : ''}`}
+                                onClick={() => setCurrentView('learn')}
+                            >
+                                <i className="fas fa-graduation-cap mr-2"></i>Learn
+                            </div>
+                            <div
+                                className={`nav-item-simple ${currentView === 'stories' ? 'active' : ''}`}
+                                onClick={() => setCurrentView('stories')}
+                            >
+                                <i className="fas fa-book mr-2"></i>Stories
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        ));
+
+        const Toast = memo(({ message }) => {
+            if (!message) return null;
+            return <div className="toast-simple">{message}</div>;
+        });
+
+        const SimpleModal = memo(({ isOpen, onClose, children }) => {
+            if (!isOpen) return null;
+            return (
+                <div className="modal-simple" onClick={onClose}>
+                    <div className="modal-content-simple fade-in" onClick={(e) => e.stopPropagation()}>
+                        {children}
+                    </div>
+                </div>
+            );
+        });
+        
+        const shuffleArray = (array) => [...array].sort(() => Math.random() - 0.5);
+
+        // App Component
+        const App = () => {
+            const [currentView, setCurrentView] = useState('home');
+            const [userName, setUserName] = usePersistentState('userName', 'Friend');
+            const [soundEnabled, setSoundEnabled] = usePersistentState('soundEnabled', true);
+            const [progress, setProgress] = usePersistentState('progress', { quiz: 0, memory: 0, stories: 0 });
+            const [toast, setToast] = useState('');
+            const [selectedMember, setSelectedMember] = useState(null);
+            const [showSettings, setShowSettings] = useState(false);
+            const [completedStories, setCompletedStories] = usePersistentState('completedStories', []);
+
+            const speak = useCallback((text) => {
+                if (!soundEnabled || !('speechSynthesis' in window)) return;
+                speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1.1;
+                speechSynthesis.speak(utterance);
+            }, [soundEnabled]);
+
+            const showToast = useCallback((message) => {
+                setToast(message);
+                setTimeout(() => setToast(''), 3000);
+            }, []);
+
+            const updateProgress = useCallback((activity, value) => {
+                setProgress(prev => {
+                    const newProgress = { ...prev, [activity]: value };
+                    return newProgress;
+                });
+            }, [setProgress]);
+
+            const resetAllProgress = useCallback(() => {
+                setProgress({ quiz: 0, memory: 0, stories: 0 });
+                setCompletedStories([]);
+                showToast('All progress has been reset!');
+            }, [setProgress, setCompletedStories, showToast]);
+            
+            const renderView = () => {
+                switch (currentView) {
+                    case 'family': return <FamilyView onMemberSelect={setSelectedMember} speak={speak} />;
+                    case 'learn': return <LearnView updateProgress={updateProgress} progress={progress} showToast={showToast} speak={speak} />;
+                    case 'stories': return <StoriesView completed={completedStories} onComplete={setCompletedStories} updateProgress={updateProgress} speak={speak} />;
+                    default: return <HomeView userName={userName} progress={progress} setCurrentView={setCurrentView} setShowSettings={setShowSettings} />;
+                }
+            };
+            
+            const selectedMemberData = selectedMember ? familyMembers.find(m => m.id === selectedMember) : null;
+
+            return (
+                <>
+                    <SimpleNav currentView={currentView} setCurrentView={setCurrentView} />
+                    <main className="container mx-auto p-4">{renderView()}</main>
+                    <Toast message={toast} />
+                    <SimpleModal isOpen={!!selectedMember} onClose={() => setSelectedMember(null)}>
+                        {selectedMemberData && (
+                            <div className="text-center">
+                                <span className="text-9xl">{selectedMemberData.emoji}</span>
+                                <h2 className="text-4xl font-bold mt-4">{selectedMemberData.name}</h2>
+                                <p className="text-xl text-gray-600 mt-2">{selectedMemberData.role}</p>
+                                <p className="text-lg mt-4">{selectedMemberData.description}</p>
+                                <button className="btn-large btn-blue mt-6" onClick={() => speak(selectedMemberData.description)}>
+                                    <i className="fas fa-volume-up"></i> Listen
+                                </button>
+                            </div>
+                        )}
+                    </SimpleModal>
+                    <SimpleModal isOpen={showSettings} onClose={() => setShowSettings(false)}>
+                        <SettingsView 
+                            userName={userName} 
+                            setUserName={setUserName}
+                            soundEnabled={soundEnabled}
+                            setSoundEnabled={setSoundEnabled}
+                            onReset={resetAllProgress}
+                            onClose={() => setShowSettings(false)}
+                        />
+                    </SimpleModal>
+                </>
+            );
+        };
+        
+        // --- VIEWS ---
+        const HomeView = memo(({ userName, progress, setCurrentView, setShowSettings }) => {
+            const totalProgress = Math.round(((progress.quiz / 5) + (progress.memory / 5) + (progress.stories / 8)) / 3 * 100);
+            return(
+                <div className="fade-in">
+                    <div className="activity-container text-center mb-6">
+                        <h2 className="text-3xl md:text-4xl font-bold mb-4">Welcome, {userName}! 👋</h2>
+                        <p className="text-lg mb-6">Let's learn about your family together!</p>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
+                            <button className="btn-large btn-blue" onClick={() => setCurrentView('family')}><i className="fas fa-users text-2xl"></i><span>Meet My Family</span></button>
+                            <button className="btn-large btn-green" onClick={() => setCurrentView('learn')}><i className="fas fa-gamepad text-2xl"></i><span>Play & Learn</span></button>
+                            <button className="btn-large btn-yellow" onClick={() => setCurrentView('stories')}><i className="fas fa-book text-2xl"></i><span>Read Stories</span></button>
+                            <button className="btn-large btn-purple" onClick={() => setShowSettings(true)}><i className="fas fa-cog text-2xl"></i><span>Settings</span></button>
+                        </div>
+                    </div>
+                    <div className="activity-container">
+                        <h3 className="text-2xl font-bold mb-4">Your Progress</h3>
+                         <div className="flex justify-between mb-1 font-semibold"><span>Overall Completion</span><span>{totalProgress}%</span></div>
+                        <div className="progress-simple"><div className="progress-fill-simple" style={{ width: `${totalProgress}%` }}>{totalProgress}%</div></div>
+                    </div>
+                </div>
+            )
+        });
+
+        const FamilyView = memo(({ onMemberSelect, speak }) => (
+            <div className="fade-in">
+                <div className="activity-container text-center">
+                    <h2 className="text-3xl font-bold mb-2">Meet Your Family</h2>
+                    <p className="text-lg mb-6">Click on a family member to learn about them!</p>
+                </div>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    {familyMembers.map(member => (
+                        <div key={member.id} className="family-card" onClick={() => { onMemberSelect(member.id); speak(member.name); }}>
+                            <span className="text-6xl mb-2">{member.emoji}</span>
+                            <h3 className="text-xl font-bold">{member.name}</h3>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        ));
+
+        const LearnView = memo(({ updateProgress, progress, showToast, speak }) => {
+            const [activeGame, setActiveGame] = useState(null);
+            if (activeGame === 'quiz') return <WhoIsThisQuiz onComplete={(score) => { updateProgress('quiz', score); setActiveGame(null); }} showToast={showToast} speak={speak} />;
+            if (activeGame === 'memory') return <MemoryGame onComplete={(pairs) => { updateProgress('memory', pairs); setActiveGame(null); }} showToast={showToast} speak={speak} />;
+            
+            return (
+                <div className="fade-in">
+                    <div className="activity-container text-center">
+                        <h2 className="text-3xl font-bold mb-6">Play & Learn</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="card-simple text-center">
+                                <h3 className="text-2xl font-bold mb-2">Who Is This?</h3>
+                                <p className="mb-4">Match the name to the picture.</p>
+                                <button className="btn-large btn-green" onClick={() => setActiveGame('quiz')}>Play Quiz</button>
+                                <div className="mt-4 font-semibold">Best Score: {progress.quiz}/5</div>
+                            </div>
+                             <div className="card-simple text-center">
+                                <h3 className="text-2xl font-bold mb-2">Memory Match</h3>
+                                <p className="mb-4">Find all the matching pairs.</p>
+                                <button className="btn-large btn-yellow" onClick={() => setActiveGame('memory')}>Play Memory</button>
+                                <div className="mt-4 font-semibold">Pairs Found: {progress.memory}/5</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        });
+
+        const StoriesView = memo(({ completed, onComplete, updateProgress, speak }) => {
+             const [activeStory, setActiveStory] = useState(null);
+             const [page, setPage] = useState(0);
+
+             const handleSelectStory = (memberId) => {
+                 setActiveStory(memberId);
+                 setPage(0);
+                 speak(`Reading the story about ${familyMembers.find(m => m.id === memberId).name}`);
+             };
+             
+             const handleNextPage = () => {
+                 const story = simpleStories[activeStory];
+                 if (page < story.length - 1) {
+                     setPage(p => p + 1);
+                     speak(story[page + 1].text);
+                 } else {
+                     if (!completed.includes(activeStory)) {
+                         const newCompleted = [...completed, activeStory];
+                         onComplete(newCompleted);
+                         updateProgress('stories', newCompleted.length);
+                     }
+                     setActiveStory(null);
+                 }
+             };
+
+             if(activeStory) {
+                 const story = simpleStories[activeStory][page];
+                 return (
+                     <div className="fade-in activity-container">
+                         <div className="story-page-simple">
+                            <span className="text-7xl mb-4">{story.emoji}</span>
+                            <p className="text-2xl font-semibold">{story.text}</p>
+                         </div>
+                         <div className="flex justify-between mt-4">
+                            <button className="btn-large btn-blue" onClick={() => setActiveStory(null)}>Back to Stories</button>
+                            <button className="btn-large btn-green" onClick={handleNextPage}>
+                                {page < simpleStories[activeStory].length - 1 ? "Next Page" : "Finish Story"} <i className="fas fa-arrow-right"></i>
+                            </button>
+                         </div>
+                     </div>
+                 )
+             }
+
+             return (
+                 <div className="fade-in">
+                    <div className="activity-container text-center">
+                        <h2 className="text-3xl font-bold mb-2">Family Stories</h2>
+                        <p className="text-lg mb-6">Click on a family member to read their story!</p>
+                    </div>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        {familyMembers.map(member => (
+                            <div key={member.id} className={`family-card ${completed.includes(member.id) ? 'selected' : ''}`} onClick={() => handleSelectStory(member.id)}>
+                                <span className="text-6xl mb-2">{member.emoji}</span>
+                                <h3 className="text-xl font-bold">{member.name}</h3>
+                                {completed.includes(member.id) && <span className="mt-2 text-green-700 font-bold">✅ Read</span>}
+                            </div>
+                        ))}
+                    </div>
+                 </div>
+             );
+        });
+        
+        const SettingsView = memo(({ userName, setUserName, soundEnabled, setSoundEnabled, onReset, onClose }) => {
+            const [isConfirmingReset, setIsConfirmingReset] = useState(false);
+
+            const handleReset = () => {
+                onReset();
+                onClose();
+            };
+
+            return (
+                 <div className="text-center p-4">
+                    <h2 className="text-3xl font-bold mb-6">Settings</h2>
+                    <div className="text-left space-y-4">
+                        <div>
+                            <label className="block font-semibold mb-2 text-lg">Your Name:</label>
+                            <input type="text" value={userName} onChange={(e) => setUserName(e.target.value)} className="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:outline-none"/>
+                        </div>
+                        <div className="flex justify-between items-center p-3 bg-gray-100 rounded-lg">
+                            <label className="font-semibold text-lg">Sound On</label>
+                            <div className={`toggle-simple ${soundEnabled ? 'active' : ''}`} onClick={() => setSoundEnabled(s => !s)}></div>
+                        </div>
+                    </div>
+                    <div className="mt-8">
+                        {!isConfirmingReset ? (
+                            <button onClick={() => setIsConfirmingReset(true)} className="btn-large btn-red w-full">
+                                <i className="fas fa-trash-alt"></i> Reset All Progress
+                            </button>
+                        ) : (
+                            <div className="p-4 bg-red-100 rounded-lg text-center fade-in">
+                                <p className="font-semibold text-red-800 mb-4">Are you sure? This cannot be undone.</p>
+                                <div className="flex justify-center gap-4">
+                                    <button onClick={() => setIsConfirmingReset(false)} className="btn-large btn-blue">
+                                        Cancel
+                                    </button>
+                                    <button onClick={handleReset} className="btn-large btn-red">
+                                        Yes, Reset
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        });
+
+        // --- GAMES ---
+        const WhoIsThisQuiz = ({ onComplete, showToast, speak }) => {
+            const [questions, setQuestions] = useState([]);
+            const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+            const [selectedAnswer, setSelectedAnswer] = useState(null);
+            const [score, setScore] = useState(0);
+            const [isAnswered, setIsAnswered] = useState(false);
+
+            useEffect(() => {
+                const shuffledMembers = shuffleArray(familyMembers);
+                const quizQuestions = shuffledMembers.slice(0, 5).map(correctMember => {
+                    const incorrectOptions = shuffleArray(familyMembers.filter(m => m.id !== correctMember.id)).slice(0, 3);
+                    const options = shuffleArray([...incorrectOptions, correctMember]);
+                    return { correctMember, options };
+                });
+                setQuestions(quizQuestions);
+                speak("Let's play, Who is this?");
+            }, []);
+
+            const handleAnswer = (member) => {
+                if (isAnswered) return;
+                setSelectedAnswer(member.id);
+                setIsAnswered(true);
+                if (member.id === questions[currentQuestionIndex].correctMember.id) {
+                    setScore(s => s + 1);
+                    showToast("That's right! Great job!");
+                    speak("Correct!");
+                } else {
+                    showToast("Not quite, let's try another one.");
+                    speak("Oops, not quite.");
+                }
+
+                setTimeout(() => {
+                    if (currentQuestionIndex < questions.length - 1) {
+                        setCurrentQuestionIndex(i => i + 1);
+                        setSelectedAnswer(null);
+                        setIsAnswered(false);
+                    } else {
+                        showToast(`Quiz finished! You scored ${score + (member.id === questions[currentQuestionIndex].correctMember.id ? 1 : 0)} out of 5!`);
+                        onComplete(score + (member.id === questions[currentQuestionIndex].correctMember.id ? 1 : 0));
+                    }
+                }, 2000);
+            };
+
+            if (questions.length === 0) return <div>Loading Quiz...</div>;
+            
+            const { correctMember, options } = questions[currentQuestionIndex];
+
+            return (
+                <div className="fade-in activity-container">
+                    <h2 className="text-3xl font-bold text-center mb-4">Who Is This? ({currentQuestionIndex + 1}/5)</h2>
+                    <div className="flex justify-center my-6">
+                       <span className="text-9xl">{correctMember.emoji}</span>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {options.map(option => {
+                            let className = "quiz-option-simple";
+                            if (isAnswered) {
+                                if (option.id === correctMember.id) className += " correct";
+                                else if (option.id === selectedAnswer) className += " incorrect";
+                            }
+                            return (
+                                <div key={option.id} className={className} onClick={() => handleAnswer(option)}>
+                                    {option.name}
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            );
+        };
+        
+        const MemoryGame = ({ onComplete, showToast, speak }) => {
+            const [cards, setCards] = useState([]);
+            const [flipped, setFlipped] = useState([]);
+            const [matched, setMatched] = useState([]);
+            const [moves, setMoves] = useState(0);
+
+            useEffect(() => {
+                const gameMembers = shuffleArray(familyMembers).slice(0, 5);
+                const gameCards = shuffleArray([...gameMembers, ...gameMembers]).map((member, index) => ({...member, key: index}));
+                setCards(gameCards);
+                speak("Let's play memory match!");
+            }, []);
+
+            const handleFlip = (index) => {
+                if (flipped.length === 2 || flipped.includes(index) || matched.includes(cards[index].id)) return;
+                
+                const newFlipped = [...flipped, index];
+                setFlipped(newFlipped);
+
+                if (newFlipped.length === 2) {
+                    setMoves(m => m + 1);
+                    const [firstIndex, secondIndex] = newFlipped;
+                    if (cards[firstIndex].id === cards[secondIndex].id) {
+                        const newMatched = [...matched, cards[firstIndex].id];
+                        setMatched(newMatched);
+                        setFlipped([]);
+                        showToast(`You found a match: ${cards[firstIndex].name}!`);
+                        speak("A match!");
+                        if (newMatched.length === 5) {
+                            showToast(`You found all the pairs in ${moves + 1} moves! Great memory!`);
+                            onComplete(5);
+                        }
+                    } else {
+                        setTimeout(() => setFlipped([]), 1500);
+                    }
+                }
+            };
+            
+            return (
+                <div className="fade-in activity-container">
+                    <div className="flex justify-between items-center mb-4">
+                        <h2 className="text-3xl font-bold">Memory Match</h2>
+                        <div className="text-xl font-semibold">Moves: {moves} | Pairs: {matched.length}/5</div>
+                    </div>
+                    <div className="flex flex-wrap justify-center">
+                        {cards.map((card, index) => (
+                             <div key={card.key} className={`memory-card-simple ${flipped.includes(index) || matched.includes(card.id) ? 'flipped' : ''} ${matched.includes(card.id) ? 'matched' : ''}`} onClick={() => handleFlip(index)}>
+                                 <div className="memory-card-inner">
+                                    <div className="memory-card-face memory-card-front"><i className="fas fa-question text-white"></i></div>
+                                    <div className="memory-card-face memory-card-back">{card.emoji}</div>
+                                 </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+
+    </script>
+</body>
+</html>
+
+
